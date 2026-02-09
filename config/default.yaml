@@ -1,0 +1,38 @@
+# Default configuration for SMOTE Resampling Pipeline
+# Modify these parameters or create new config files in experiments/
+
+data:
+  # Synthetic dataset parameters (used when no external dataset is provided)
+  n_samples: 1000
+  n_features: 20
+  n_informative: 15
+  n_redundant: 3
+  n_classes: 2
+  weights: [0.1, 0.9]  # 10% minority, 90% majority
+  random_state: 42
+  test_size: 0.2
+
+sampler:
+  # Sampler type: smote, smotenc, smoten, adasyn, borderline_smote,
+  #               svm_smote, kmeans_smote, smote_enn, smote_tomek
+  type: smote
+  params:
+    sampling_strategy: auto
+    k_neighbors: 5
+    random_state: 42
+
+preprocessing:
+  # Whether to apply StandardScaler before classification
+  scale_features: true
+
+classifier:
+  # Classifier type: linear_svc, logistic_regression, random_forest, knn
+  type: linear_svc
+  params:
+    dual: true
+    random_state: 42
+
+cross_validation:
+  enabled: false
+  cv: 5
+  scoring: balanced_accuracy

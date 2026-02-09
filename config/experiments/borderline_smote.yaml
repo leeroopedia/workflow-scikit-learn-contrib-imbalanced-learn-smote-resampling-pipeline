@@ -1,0 +1,35 @@
+# Experiment: BorderlineSMOTE with aggressive parameters
+# Focuses on generating samples near the decision boundary
+
+data:
+  n_samples: 2000
+  n_features: 20
+  n_informative: 15
+  n_redundant: 3
+  n_classes: 2
+  weights: [0.05, 0.95]  # Extreme imbalance: 5% minority
+  random_state: 42
+  test_size: 0.2
+
+sampler:
+  type: borderline_smote
+  params:
+    sampling_strategy: auto
+    k_neighbors: 5
+    m_neighbors: 10
+    kind: borderline-1
+    random_state: 42
+
+preprocessing:
+  scale_features: true
+
+classifier:
+  type: logistic_regression
+  params:
+    max_iter: 1000
+    random_state: 42
+
+cross_validation:
+  enabled: true
+  cv: 5
+  scoring: balanced_accuracy
